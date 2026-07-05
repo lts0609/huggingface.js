@@ -1808,6 +1808,59 @@ describe.skip("InferenceClient", () => {
 		TIMEOUT,
 	);
 	describe.concurrent(
+		"Ecohash",
+		() => {
+			const client = new InferenceClient(env.HF_ECOHASH_KEY ?? "dummy");
+
+			// TODO(user): replace with a real HF model id served by Ecohash + its Ecohash-side id before opening the PR
+			HARDCODED_MODEL_INFERENCE_MAPPING["ecohash"] = {
+				"deepseek-ai/DeepSeek-V3": {
+					provider: "ecohash",
+					hfModelId: "deepseek-ai/DeepSeek-V3",
+					providerId: "deepseek-ai/DeepSeek-V3",
+					status: "live",
+					task: "conversational",
+				},
+			};
+
+			it("chatCompletion", async () => {
+				const res = await client.chatCompletion({
+					model: "deepseek-ai/DeepSeek-V3",
+					provider: "ecohash",
+					messages: [{ role: "user", content: "Complete this sentence with words, one plus one is equal " }],
+				});
+				if (res.choices && res.choices.length > 0) {
+					const completion = res.choices[0].message?.content;
+					expect(completion).toContain("two");
+				}
+			});
+
+			it("chatCompletion stream", async () => {
+				const stream = client.chatCompletionStream({
+					model: "deepseek-ai/DeepSeek-V3",
+					provider: "ecohash",
+					messages: [{ role: "user", content: "Say 'this is a test'" }],
+					stream: true,
+				}) as AsyncGenerator<ChatCompletionStreamOutput>;
+
+				let fullResponse = "";
+				for await (const chunk of stream) {
+					if (chunk.choices && chunk.choices.length > 0) {
+						const content = chunk.choices[0].delta?.content;
+						if (content) {
+							fullResponse += content;
+						}
+					}
+				}
+
+				// Verify we got a meaningful response
+				expect(fullResponse).toBeTruthy();
+				expect(fullResponse.length).toBeGreaterThan(0);
+			});
+		},
+		TIMEOUT,
+	);
+	describe.concurrent(
 		"Nscale",
 		() => {
 			const client = new InferenceClient(env.HF_NSCALE_KEY ?? "dummy");
