@@ -22,6 +22,7 @@ export const HARDCODED_MODEL_INFERENCE_MAPPING: Record<
 	cerebras: {},
 	cohere: {},
 	deepinfra: {},
+	ecohash: {},
 	"fal-ai": {},
 	"featherless-ai": {},
 	"fireworks-ai": {},

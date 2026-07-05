@@ -2,6 +2,7 @@ import * as Baseten from "../providers/baseten.js";
 import * as Cerebras from "../providers/cerebras.js";
 import * as Cohere from "../providers/cohere.js";
 import * as DeepInfra from "../providers/deepinfra.js";
+import * as Ecohash from "../providers/ecohash.js";
 import * as FalAI from "../providers/fal-ai.js";
 import * as FeatherlessAI from "../providers/featherless-ai.js";
 import * as Fireworks from "../providers/fireworks-ai.js";
@@ -69,6 +70,12 @@ export const PROVIDERS: Record<InferenceProvider, Partial<Record<InferenceTask, 
 		"automatic-speech-recognition": new DeepInfra.DeepInfraAutomaticSpeechRecognitionTask(),
 		conversational: new DeepInfra.DeepInfraConversationalTask(),
 		"text-generation": new DeepInfra.DeepInfraTextGenerationTask(),
+	},
+	ecohash: {
+		"automatic-speech-recognition": new Ecohash.EcohashAutomaticSpeechRecognitionTask(),
+		conversational: new Ecohash.EcohashConversationalTask(),
+		"feature-extraction": new Ecohash.EcohashFeatureExtractionTask(),
+		"text-to-speech": new Ecohash.EcohashTextToSpeechTask(),
 	},
 	"fal-ai": {
 		"audio-to-audio": new FalAI.FalAIAudioToAudioTask(),
